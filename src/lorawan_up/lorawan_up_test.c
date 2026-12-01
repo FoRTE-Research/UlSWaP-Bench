@@ -30,10 +30,12 @@ void print_hex_array(const char* preamble, const uint8_t *array, const int len)
 int32_t create_message(lw_frame_t *frame, uint8_t *msg, int32_t *len, uint32_t iterations)
 {
     int32_t ret = 0;
+    int pack_len = 0;   // lw_pack() takes an int *, and int32_t is long on some targets
     for (uint32_t i = 0; i < iterations; i++)
     {
-        ret = lw_pack(frame, msg, len);
+        ret = lw_pack(frame, msg, &pack_len);
     }
+    *len = pack_len;
     return ret;
 }
 

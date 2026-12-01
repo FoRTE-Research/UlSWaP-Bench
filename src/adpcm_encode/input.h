@@ -2,8 +2,9 @@
 #define INPUT_H
 
 #include <stdint.h>
+#include "common.h"     // ALIGN32: the WAV parser reads 32-bit fields from this array
 
-const uint8_t test_data[] =
+ALIGN32 const uint8_t test_data[] =
 {
     0x52, 0x49, 0x46, 0x46, 0x52, 0x77, 0x00, 0x00,
     0x57, 0x41, 0x56, 0x45, 0x66, 0x6D, 0x74, 0x20,

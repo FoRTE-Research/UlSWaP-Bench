@@ -40,7 +40,7 @@ foreach(benchmark ${benchmarks})
     target_include_directories(${benchmark} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
     if (DEBUG)
-        target_compile_options(${benchmark} PRIVATE -Og, -g)
+        target_compile_options(${benchmark} PRIVATE -Og -g)
     elseif (FAST)
         target_compile_options(${benchmark} PRIVATE -O3)
     else()  # Default optimization level

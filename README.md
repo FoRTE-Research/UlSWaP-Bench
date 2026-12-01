@@ -18,7 +18,7 @@ Alternatively, you can also copy the contents of the CITATION.bib file directly.
 You will need [CMake](https://cmake.org/download/) as well as the cross-compiler for your target platform.
 
 ## Building
-    cmake . -B <build_directory> -DCONFIG=<hw-specific-cmake.config> [-DPRINT=1] [-DCHECKSUM=1]
+    cmake . -B <build_directory> -DCONFIG=<hw-specific-cmake.config> [-DPRINT=1] [-DCHECKSUM_TEST=1]
     cmake --build <build_directory> -j`nproc`
 
 
