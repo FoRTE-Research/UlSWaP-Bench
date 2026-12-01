@@ -95,6 +95,12 @@ void printf_checksum(const char *fmt, ...)
                         add_to_checksum((uint32_t)(num >> 32));
                         add_to_checksum((uint32_t)(num & 0xFFFFFFFF));
                     }
+                    else if (sizeof(long) == sizeof(uint32_t))
+                    {
+                        // e.g. PRIu32 is "lu" where int32_t is long (arm-none-eabi)
+                        long num = va_arg(args, long);
+                        add_to_checksum((uint32_t)num);
+                    }
                     else
                     {
                         puts("%l not supported for architecture independent checksum testing. Use %ll instead.");
